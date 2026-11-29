@@ -12,11 +12,10 @@ In this exercise, we will generate KEGG a pathways map from genome annotations t
 
 The key package used here is [pathview](https://academic.oup.com/bioinformatics/article/29/14/1830/232698), available from `Bioconductor` (for installation on your local version of `RStudio`, see the [previous section](../day3/ex_18_data_presentation_coverage.md#overview-rrstudio-and-using-r-in-the-jupyter-environment)). `pathview` is mainly used in transcriptomic analyses but can be adapted for any downstream analyses that utilise the KEGG database. For this exercise, we are interested in visualising the prevalence of genes that we have annotated in a pathway of interest.
 
-To get started, if you're not already, log back in to [OnDemand](https://ondemand.nesi.org.nz/public) and open `RStudio`.
 
 ### 1. Prepare environment
 
-Set the working directory, load the required packages, and import data.
+Open a new document (`JupyterLab Notebook` or `RStudio` project), set the working directory to `8.data_presentation/kegg_map`, load the required packages, and import the data.
 
 !!! r-project "code"
 

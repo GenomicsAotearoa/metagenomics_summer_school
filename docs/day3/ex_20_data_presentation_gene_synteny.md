@@ -25,11 +25,14 @@ Here, you'll find a copy of the annotations that came from DRAM (`dram_annotatio
 
 ### 1. Obtain contigs containing genes of interest (R)
 
-In an open RStudio session, set your working directory to `8.data_presentation/gene_synteny/` and then load the required libraries and annotation file.
+Open a new document (`JupyterLab Notebook` or `RStudio` project), set the working directory to `8.data_presentation/gene_synteny/` and then load the required libraries and annotation file.
 
 !!! r-project "code"
 
     ```R linenums="1"
+    # Larger plots in JupyterLab
+    options(repr.plot.width=8,repr.plot.height=8)
+
     # Working directory
     setwd("/nesi/nobackup/nesi02659/MGSS_U/<YOUR FOLDER>/8.data_presentation/gene_synteny/")
 
@@ -279,7 +282,7 @@ Now we have all the necessary files. We will return to the RStudio session for p
 
 ### 6. Plot gene synteny
 
-!!! warning "Now, we need to return to the R Notebook!"
+!!! warning "Now, we need to return to the R Notebook or RStudio!"
 
 We first need to import all the relevant per bin files.
 
