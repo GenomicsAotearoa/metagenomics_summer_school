@@ -405,7 +405,7 @@ Build index reference via `BBMap`. We will do this by submitting the job via slu
 
     | Parameter | Description |
     | :--- | :--- |
-    | `-Xmx18g` | Set maximum memory: `#SBATCH --mem` minus a small overhead |
+    | `-Xmx24g` | Set maximum memory: `#SBATCH --mem` minus a small overhead |
     | `usejni=true` | Speed up execution by using natively compiled code |
 
 
@@ -416,6 +416,8 @@ Submit your newly created script to the scheduler as follows:
     ```bash
     sbatch host_filt_bbmap_index.sl
     ```
+
+!!! failure "Wait for the previous slurm task (indexing) to finish!"
 
 Finally, map the reads to the reference via `BBMap`.
 

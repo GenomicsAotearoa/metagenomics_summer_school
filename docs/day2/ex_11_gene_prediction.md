@@ -144,10 +144,10 @@ We will now run `prodigal` over the 10 bins in *single* mode using an array.
     mkdir -p predictions/
 
     # Loop over bins
-    for b in dastool_bins/bin_*.fa ; do
-        pred_file=$(basename ${b} .fa)
+    for bin in dastool_bins/bin_*.fa ; do
+        pred_file=$(basename ${bin} .fa)
         # Run prodigal
-        prodigal -i ${b} -p single \
+        prodigal -i ${bin} -p single \
                  -d predictions/${pred_file}.genes.fna \
                  -a predictions/${pred_file}.genes.faa \
                  -o predictions/${pred_file}.genes.gbk
@@ -247,7 +247,7 @@ While this header information can be very informative, its presence in the FASTA
 
 ### Predict rRNA sequences
 
-While they will not be covered in great detail here, there are a few other prediction tools that are useful when working with metagenomic data. On of them is `MeTaxa2`, which can be used to predict ribosomal RNA sequences in a genome. Detection of these is a handy way to link your MAGs to the scientific literature and taxonomy, although recovery of ribosomal sequences like the 16S rRNA subunit is often not successful.
+While they will not be covered in great detail here, there are a few other prediction tools that are useful when working with metagenomic data. One of them is `MeTaxa2`, which can be used to predict ribosomal RNA sequences in a genome. Detection of these is a handy way to link your MAGs to the scientific literature and taxonomy, although recovery of ribosomal sequences like the 16S rRNA subunit is often not successful.
 
 To attempt to find the small (16S, SSU) and large (28S, LSU) ribosomal subunits in our data, use the following commands.
 
@@ -285,12 +285,12 @@ To attempt to find the small (16S, SSU) and large (28S, LSU) ribosomal subunits 
     mkdir -p ribosomes/
     
     # Loop over bins
-    for b in dastool_bins/bin_*.fa ; do
-        pred_file=$(basename ${b} .fa)
+    for bin in dastool_bins/bin_*.fa ; do
+        pred_file=$(basename ${bin} .fa)
         # Run Metaxa2
         for ribosome_type in ssu lsu ; do
           metaxa2 --cpu $SLURM_CPUS_PER_TASK --mode genome \
-                  -g ${ribosome_type} -i ${b} \
+                  -g ${ribosome_type} -i ${bin} \
                   -o ribosomes/${pred_file}.${ribosome_type}
         done
     done
@@ -323,14 +323,19 @@ For this we can either use the NeSI `ARAGORN` module:
 !!! terminal
 
     ```bash
+    # Load modules
     module purge
     module load ARAGORN/1.2.41-GCC-12.3.0
-    
-    aragorn -o tRNA_predictions.txt \
-            dastool_bins/bin_0.fa
+
+    # Loop over bins
+    for bin in dastool_bins/bin_*.fa ; do
+        pred_file=$(basename ${bin} .fa)
+        # Run ARAGORN
+        aragorn -o predictions/${pred_file}_tRNA.txt  ${bin}
+    done
     ```
 
-The resulting predictions will be written to the file `tRNA_predictions.txt`.
+The resulting predictions will be written to the files `predictions/bin?_tRNA.txt`.
 
 Or we could use the author's [online tool](https://www.trna.se/).
 

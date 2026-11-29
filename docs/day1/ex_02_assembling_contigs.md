@@ -38,7 +38,6 @@ All work for this exercise will occur in the `2.assembly/` directory.
 ??? circle-check "`SPAdes` parameters"
 
     ```
-    ...
     Input data:
       --12 <filename>             file with interlaced forward and reverse paired-end reads
       -1 <filename>               file with forward paired-end reads
@@ -89,7 +88,6 @@ All work for this exercise will occur in the `2.assembly/` directory.
                                   file with trusted contigs
       --untrusted-contigs <filename>
                                   file with untrusted contigs
-    ...
     ```
 
 At a glance, you could provide any of the following data types to `SPAdes` and have it perform an assembly:
