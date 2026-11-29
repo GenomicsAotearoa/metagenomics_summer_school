@@ -318,8 +318,27 @@ It is usually worth letting it search for all options as detecting multiple rRNA
 
 The [MIMAG](https://www.ncbi.nlm.nih.gov/pubmed/28787424) standard specifies that in order to reach particular quality criteria, a MAG must contain a certain number or tRNA sequences. We can search a MAG or genome for these using `Aragorn` ([link here](https://www.trna.se/)).
 
+For this we can either use the NeSI `ARAGORN` module:
+
+!!! terminal
+
+    ```bash
+    module purge
+    module load ARAGORN/1.2.41-GCC-12.3.0
+    
+    aragorn -o tRNA_predictions.txt \
+            dastool_bins/bin_0.fa
+    ```
+
+The resulting predictions will be written to the file `tRNA_predictions.txt`.
+
+Or we could use the author's [online tool](https://www.trna.se/).
+
 ![image](../figures/ex11_aragorn-2024.png)
 
 As this online tool requires the upload of a local file you have to download your contig or scaffold *FASTA* file first. This option is available from the right-click context menu in the JupyterLab file explorer. Choose, e.g., `dastool_bins/bin_0.fa`.
 
 ---
+
+
+
