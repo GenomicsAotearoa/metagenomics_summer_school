@@ -1,4 +1,4 @@
-# Data Presentation: Phylogenomics
+# Data Presentation: Phylogenetics
 
 !!! info "Objectives"
 
