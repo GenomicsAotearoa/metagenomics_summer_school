@@ -77,7 +77,7 @@ Create a new script
                       dastool_bins/ checkm_out/
     
     # Create table with extended information
-    checkm qa --out_format 2 --tab_table --file checkm.tsv \
+    checkm qa --out_format 2 --tab_table --file checkm_out/checkm.tsv \
               ./checkm_out/lineage.ms ./checkm_out/
     ```
 
