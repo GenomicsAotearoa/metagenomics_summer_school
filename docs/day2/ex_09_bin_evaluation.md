@@ -122,7 +122,7 @@ When your job completes, we will download the summary file and examine it.
         #SBATCH --account       nesi02659
         #SBATCH --job-name      CheckM2
         #SBATCH --partition     milan
-    #SBATCH --reservation   MPI_mc062
+        #SBATCH --reservation   MPI_mc062
         #SBATCH --time          00:10:00
         #SBATCH --mem           10GB
         #SBATCH --cpus-per-task 8

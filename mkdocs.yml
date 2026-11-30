@@ -154,6 +154,6 @@ nav:
     - 'resources/taxonomic-classification.md'
     - 'resources/7_command_line_shortcuts.md'
   - 'Supplementary':
-    - 'supplementary/supplementary_1.md'
+    - 'resources/sisg-setup-guide.md'
     - 'supplementary/supplementary_2.md'
     - 'supplementary/supplementary_3.md'
