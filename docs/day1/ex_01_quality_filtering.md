@@ -182,7 +182,6 @@ We will run `trimmomatic` via a dedicated "slurm" job submitted to NeSI as there
     #SBATCH --job-name      trimming
     #SBATCH --time          00:05:00
     #SBATCH --partition     milan
-    #SBATCH --reservation   MPI_mc062
     #SBATCH --mem           3GB
     #SBATCH --cpus-per-task 2
     #SBATCH --error         %x_%j.err
@@ -382,7 +381,6 @@ Build index reference via `BBMap`. We will do this by submitting the job via slu
     #SBATCH --account       nesi02659
     #SBATCH --job-name      host_filt_bbmap_index
     #SBATCH --partition     milan
-    #SBATCH --reservation   MPI_mc062
     #SBATCH --time          00:15:00
     #SBATCH --mem           26GB
     #SBATCH --cpus-per-task 4
@@ -435,7 +433,6 @@ Finally, map the reads to the reference via `BBMap`.
     #SBATCH --account       nesi02659
     #SBATCH --job-name      host_filt_bbmap_map
     #SBATCH --partition     milan
-    #SBATCH --reservation   MPI_mc062
     #SBATCH --time          00:05:00
     #SBATCH --mem           20GB
     #SBATCH --cpus-per-task 8
