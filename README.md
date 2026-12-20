@@ -29,6 +29,9 @@ You can find a copy of the slides presented during the workshop, with published 
 
 ---
 
+#### Note for instructors / maintainers
+
+The master branch is used for the current material, but each year's material is archived in a branch called `Archive_year`. 
 
 
 ----
